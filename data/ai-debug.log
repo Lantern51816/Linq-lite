@@ -1,0 +1,12 @@
+[2026-03-21T07:41:19.354Z] AI explain rejected: missing API key
+[2026-03-21T07:42:49.091Z] AI config saved {"baseUrl":"https://api.moleapi.com/v1/chat/completions","model":"gpt-5-mini","hasApiKey":true}
+[2026-03-21T07:43:14.032Z] AI config saved {"baseUrl":"https://api.moleapi.com/v1/chat/completions","model":"gpt-4o-mini","hasApiKey":true}
+[2026-03-21T07:43:35.713Z] AI explain started {"word":"merciless","model":"gpt-4o-mini","baseUrl":"https://api.moleapi.com/v1/chat/completions","mode":"chat_completions"}
+[2026-03-21T07:43:39.018Z] AI raw response received {"outputPreview":"{\"analysis\":\"形容词，无情的，残酷的；多用于批评某种体制或态度的冷酷与无情。\",\"chinese_meaning\":\"无情的，残酷的\"}"}
+[2026-03-21T07:43:39.018Z] AI explain succeeded {"word":"merciless","chinese_meaning":"无情的，残酷的","analysis":"形容词，无情的，残酷的；多用于批评某种体制或态度的冷酷与无情。"}
+[2026-03-21T07:49:24.196Z] AI explain started {"word":"hopey-feely","model":"gpt-4o-mini","baseUrl":"https://api.moleapi.com/v1/chat/completions","mode":"chat_completions"}
+[2026-03-21T07:49:27.556Z] AI raw response received {"outputPreview":"{\"analysis\":\"形容词，贬义，指过于感性或情绪化的态度，缺乏实质内容。多用于批评虚假的乐观主义或表面的温情。\",\"chinese_meaning\":\"感性且情绪化的（贬义）\"}"}
+[2026-03-21T07:49:27.557Z] AI explain succeeded {"word":"hopey-feely","chinese_meaning":"感性且情绪化的（贬义）","analysis":"形容词，贬义，指过于感性或情绪化的态度，缺乏实质内容。多用于批评虚假的乐观主义或表面的温情。"}
+[2026-03-21T07:49:40.851Z] AI explain started {"word":"controversial","model":"gpt-4o-mini","baseUrl":"https://api.moleapi.com/v1/chat/completions","mode":"chat_completions"}
+[2026-03-21T07:49:43.295Z] AI raw response received {"outputPreview":"{\"analysis\":\"形容词，表示引发争议的，常用于描述观点、事件或文章等。\",\"chinese_meaning\":\"引发争议的\"}"}
+[2026-03-21T07:49:43.296Z] AI explain succeeded {"word":"controversial","chinese_meaning":"引发争议的","analysis":"形容词，表示引发争议的，常用于描述观点、事件或文章等。"}

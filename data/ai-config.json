@@ -1,0 +1,5 @@
+{
+  "baseUrl": "https://api.moleapi.com/v1/chat/completions",
+  "apiKey": "sk-CxTmxn7wQKOir3QINxJxSWZiJFKDS4Pics4WuLLAIZzf2LOd",
+  "model": "gpt-4o-mini"
+}

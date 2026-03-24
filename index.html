@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingQ Lite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">LingQ-inspired reading studio</p>
+        <h1>LingQ Lite</h1>
+        <p class="hero-copy">
+          Import text or subtitles, focus on one sentence at a time, and grow a review queue from real input.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span id="knownCount">0</span>
+          <label>Known</label>
+        </div>
+        <div class="stat-card">
+          <span id="learningCount">0</span>
+          <label>Learning</label>
+        </div>
+        <div class="stat-card">
+          <span id="newCount">0</span>
+          <label>New</label>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-editor">
+        <div class="section-heading">
+          <h2>Lesson Input</h2>
+          <button id="loadSampleBtn" class="ghost-button" type="button">Load Sample</button>
+        </div>
+
+        <label class="field-label" for="lessonTitle">Title</label>
+        <input id="lessonTitle" class="text-input" type="text" placeholder="Example: A Short Story About Language">
+
+        <div class="section-heading compact">
+          <label class="field-label no-margin" for="lessonFile">Import File</label>
+          <span id="importStatus" class="hint-text">Supports .txt, .srt, and .epub</span>
+        </div>
+        <input id="lessonFile" class="file-input" type="file" accept=".txt,.srt,.epub,text/plain,application/x-subrip,application/epub+zip">
+
+        <label class="field-label" for="lessonText">Text</label>
+        <textarea id="lessonText" class="text-area" placeholder="Paste an article, transcript, or subtitle text"></textarea>
+
+        <div class="editor-actions">
+          <button id="renderLessonBtn" class="primary-button" type="button">Render Lesson</button>
+          <button id="clearLessonBtn" class="ghost-button" type="button">Clear Text</button>
+        </div>
+
+        <div class="section-heading settings-heading">
+          <h2>AI Settings</h2>
+          <button id="saveAiConfigBtn" class="ghost-button" type="button">Save AI Config</button>
+        </div>
+        <div class="empty-state ai-help">
+          Fill in your OpenAI-compatible relay here.
+          For MoleAPI-style relays, use the full Chat Completions endpoint such as <code>https://api.moleapi.com/v1/chat/completions</code>.
+          This app supports both <code>/v1/chat/completions</code> and <code>/v1/responses</code>, but most relays work better with Chat Completions.
+          <code>API Key</code> is the key from that relay, and <code>Model</code> is the model name exposed by it.
+        </div>
+        <label class="field-label" for="aiBaseUrl">Base URL</label>
+        <input id="aiBaseUrl" class="text-input" type="text" placeholder="Example: https://api.moleapi.com/v1/chat/completions">
+        <label class="field-label" for="aiApiKey">API Key</label>
+        <input id="aiApiKey" class="text-input" type="password" placeholder="Your relay or provider API key">
+        <label class="field-label" for="aiModel">Model</label>
+        <input id="aiModel" class="text-input" type="text" placeholder="Example: gpt-5-mini">
+
+        <div class="section-heading settings-heading">
+          <h2>AI Debug</h2>
+          <button id="refreshLogsBtn" class="ghost-button" type="button">Refresh Logs</button>
+        </div>
+        <pre id="aiLogs" class="log-box">No logs yet.</pre>
+      </section>
+
+      <section class="panel panel-reader">
+        <div class="section-heading">
+          <h2 id="readerTitle">Reader</h2>
+          <button id="resetProgressBtn" class="ghost-button danger" type="button">Reset Progress</button>
+        </div>
+
+        <div id="readerEmpty" class="empty-state">
+          After you add text, words become clickable so you can label and review them.
+        </div>
+
+        <div id="sentenceControls" class="sentence-controls hidden">
+          <button id="prevSentenceBtn" class="ghost-button" type="button">Previous Page</button>
+          <div class="sentence-meta">
+            <strong id="sentenceCounter">Page 1 / 1</strong>
+            <span id="sentenceModeLabel" class="hint-text">Reading chunk</span>
+          </div>
+          <button id="nextSentenceBtn" class="ghost-button" type="button">Next Page</button>
+        </div>
+        <article id="readerContent" class="reader-content" aria-live="polite"></article>
+      </section>
+
+      <aside class="panel panel-inspector">
+        <div class="section-heading">
+          <h2>Word Panel</h2>
+        </div>
+        <div id="wordEmpty" class="empty-state">
+          Click a word in the reader first.
+        </div>
+        <div id="wordCard" class="word-card hidden">
+          <div class="word-header">
+            <strong id="selectedWord">word</strong>
+            <span id="selectedStatusBadge" class="status-badge">New</span>
+          </div>
+          <div class="section-heading compact">
+            <label class="field-label no-margin" for="wordMeaning">Chinese Meaning</label>
+            <button id="aiExplainBtn" class="ghost-button" type="button">AI Explain</button>
+          </div>
+          <textarea id="wordMeaning" class="note-area" placeholder="Chinese meaning or your own notes"></textarea>
+          <label class="field-label" for="wordAnalysis">Analysis</label>
+          <textarea id="wordAnalysis" class="note-area analysis-area" placeholder="Part of speech, nuance, usage, memory hooks"></textarea>
+          <label class="field-label">Latest Context</label>
+          <p id="wordContext" class="context-card">No context yet.</p>
+          <div class="status-actions">
+            <button class="status-button status-new" data-status="new" type="button">Mark New</button>
+            <button class="status-button status-learning" data-status="learning" type="button">Mark Learning</button>
+            <button class="status-button status-known" data-status="known" type="button">Mark Known</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel panel-review">
+        <div class="section-heading">
+          <h2>Review Queue</h2>
+          <div class="top-actions">
+            <button id="exportCardsBtn" class="ghost-button" type="button">Export Flashcards</button>
+            <button id="shuffleReviewBtn" class="ghost-button" type="button">Shuffle</button>
+          </div>
+        </div>
+        <div id="reviewEmpty" class="empty-state">
+          No review words yet. Mark a few words as new or learning.
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="reviewItemTemplate">
+    <article class="review-item">
+      <div>
+        <h3 class="review-word"></h3>
+        <p class="review-meaning"></p>
+        <p class="review-context"></p>
+      </div>
+      <div class="review-actions">
+        <button class="mini-button" data-action="learning" type="button">Learning</button>
+        <button class="mini-button" data-action="known" type="button">Known</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
